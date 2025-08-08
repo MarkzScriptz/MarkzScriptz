@@ -1,0 +1,135 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- 🔒 Hide inventory and top bar
+local StarterGui = game:GetService("StarterGui")
+StarterGui:SetCore("TopbarEnabled", false)
+
+-- Screen GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "FakeLoadingUI"
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Background
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(15, 15, 15) -- dark hacking vibe
+bg.Parent = screenGui
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0.15, 0)
+title.Position = UDim2.new(0, 0, 0.05, 0)
+title.BackgroundTransparency = 1
+title.Text = "Markz Scriptz"
+title.Font = Enum.Font.Code -- terminal-like font
+title.TextSize = 56
+title.TextColor3 = Color3.fromRGB(0, 255, 0) -- neon green
+title.Parent = bg
+
+-- Loading bar background
+local barBack = Instance.new("Frame")
+barBack.Size = UDim2.new(0.6, 0, 0.05, 0)
+barBack.Position = UDim2.new(0.2, 0, 0.7, 0)
+barBack.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+barBack.BorderSizePixel = 0
+barBack.Parent = bg
+
+-- Loading bar fill
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+barFill.BorderSizePixel = 0
+barFill.Parent = barBack
+
+-- Percentage label
+local percentLabel = Instance.new("TextLabel")
+percentLabel.Size = UDim2.new(1, 0, 0.1, 0)
+percentLabel.Position = UDim2.new(0, 0, 0.78, 0)
+percentLabel.BackgroundTransparency = 1
+percentLabel.Text = "Initializing... 0%"
+percentLabel.Font = Enum.Font.Code
+percentLabel.TextSize = 24
+percentLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+percentLabel.Parent = bg
+
+-- Fun fact / message label (now hacking phrases)
+local factLabel = Instance.new("TextLabel")
+factLabel.Size = UDim2.new(0.8, 0, 0.1, 0)
+factLabel.Position = UDim2.new(0.1, 0, 0.85, 0)
+factLabel.BackgroundTransparency = 1
+factLabel.Text = ""
+factLabel.Font = Enum.Font.Code
+factLabel.TextSize = 20
+factLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+factLabel.TextWrapped = true
+factLabel.TextScaled = true
+factLabel.Parent = bg
+
+-- Mini game button
+local clickButton = Instance.new("TextButton")
+clickButton.Size = UDim2.new(0.2, 0, 0.08, 0)
+clickButton.Position = UDim2.new(0.4, 0, 0.55, 0)
+clickButton.Text = "[RUN EXPLOIT]"
+clickButton.Font = Enum.Font.Code
+clickButton.TextSize = 20
+clickButton.BackgroundColor3 = Color3.fromRGB(0, 80, 0)
+clickButton.TextColor3 = Color3.fromRGB(0, 255, 0)
+clickButton.AutoButtonColor = true
+clickButton.Visible = true
+clickButton.Parent = bg
+
+-- Hacking-style phrases
+local phrases = {
+	"[Accessing game memory...]",
+	"[Injecting Markz Scriptz core modules...]",
+	"[Bypassing security protocols...]",
+	"[Decrypting assets...]",
+	"[Spoofing anti-cheat...]",
+	"[Establishing control channel...]",
+	"[Finalizing exploit routines...]"
+}
+
+-- Rotate phrases
+task.spawn(function()
+	while true do
+		for _, phrase in ipairs(phrases) do
+			factLabel.Text = phrase
+			task.wait(3)
+		end
+	end
+end)
+
+-- Loading logic
+local progress = 0
+local boost = 0
+
+clickButton.MouseButton1Click:Connect(function()
+	boost += 0.5
+	clickButton.Text = "[EXECUTED]"
+	task.delay(0.4, function()
+		clickButton.Text = "[RUN EXPLOIT]"
+	end)
+end)
+
+while progress < 97 do
+	if progress < 50 then
+		progress += math.random(2, 4) + boost
+	else
+		progress += (math.random() * 0.2) + boost
+	end
+	boost = 0
+	barFill.Size = UDim2.new(progress / 100, 0, 1, 0)
+	percentLabel.Text = "Initializing... " .. math.floor(progress) .. "%"
+	task.wait(0.25 + math.random() * 0.25)
+end
+
+-- Freeze at 97%
+barFill.Size = UDim2.new(0.97, 0, 1, 0)
+percentLabel.Text = "Initializing... 97%"
+clickButton.Text = "[SYSTEM IDLE]"
+clickButton.AutoButtonColor = false
+clickButton.Active = false
